@@ -23,6 +23,8 @@
 
 Status: *IN DEVELOPMENT! Not a final design*
 
+## TMC4671 motor driver:
+
 ### V1.2 Major Update
 
 Using TMC4671-LA production version.<br>
@@ -50,4 +52,13 @@ Separated TMC and STM VM sense dividers.
 Hardware design of the TMC-driverboard can be found here: [Motordriver-Board](https://github.com/Ultrawipf/OpenFFBoard-hardware).<br>
 The git includes the pcb design and the bill of materials to manufacture one for yourself.
 
-
+## STM USB Interface:
+### 1.1.1:
+Renaming some pins
+Added FFBoard logo
+Changed USB diode to SMC
+Added zener pad on 5V
+Removed encoder buffer
+Higher value pwr led resistor
+Added pads for SW
+Minor routing changes
