@@ -16,9 +16,6 @@
 <br>
 
 
-| [Home](wiki/home) |  [Hardware](wiki/Hardware) | [Firmware Development](wiki/Firmware-Development) | [Setup](wiki/setup) | [FAQ](wiki/FAQ) |
-| ---				| ---						 | ---												 | --- 				   | --- 			 |
-
 ## Firmware Development
 
 The Firmware-Git can be found here: [OpenffBoard-Firmware](https://github.com/Ultrawipf/OpenFFBoard).

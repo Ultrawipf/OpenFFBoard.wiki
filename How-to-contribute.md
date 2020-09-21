@@ -16,9 +16,6 @@
 <br>
 
 
-| [Home](wiki/home) |  [Hardware](wiki/Hardware) | [Firmware Development](wiki/Firmware-Development) | [Setup](wiki/setup) | [FAQ](wiki/FAQ) |
-| ---				| ---						 | ---												 | --- 				   | --- 			 |
-
 Being an open source project you are allowed and encouraged to submit issues, bug fixes and features.
 
 ### Simplified steps for contribution:

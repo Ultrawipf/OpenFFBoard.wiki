@@ -16,9 +16,6 @@
 <br>
 
 
-| [Home](wiki/home) |  [Hardware](wiki/Hardware) | [Firmware Development](wiki/Firmware-Development) | [Setup](wiki/setup) | [FAQ](wiki/FAQ) |
-| ---				| ---						 | ---												 | --- 				   | --- 			 |
-
 This is the OpenffBoard hardware wiki page. It provides an overview of already tested hardware.
 
 ## Disclaimer

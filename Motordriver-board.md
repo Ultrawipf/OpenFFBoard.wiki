@@ -16,9 +16,6 @@
 <br>
 
 
-| [Home](wiki/home) |  [Hardware](wiki/Hardware) | [Firmware Development](wiki/Firmware-Development) | [Setup](wiki/setup) | [FAQ](wiki/FAQ) |
-| ---				| ---						 | ---												 | --- 				   | --- 			 |
-
 ## Changelog Hardware
 
 Status: *IN DEVELOPMENT! Not a final design*

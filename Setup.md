@@ -16,9 +16,6 @@
 <br>
 
 
-| [Home](wiki/home) |  [Hardware](wiki/Hardware) | [Firmware Development](wiki/Firmware-Development) | [Setup](wiki/setup) | [FAQ](wiki/FAQ) |
-| ---				| ---						 | ---												 | --- 				   | --- 			 |
-
 ## Setup description
 
 Step by step guide on how to setup your very own OpenFFBoard forcefeedback device.
