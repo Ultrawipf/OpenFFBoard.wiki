@@ -18,6 +18,7 @@ flashdump,0xC,Read all flash variables (val:adr), R
 errors,0xA,Read error states, R
 errorsclr,0xB,Reset errors, R
 heapfree,0x11,Memory info, R
+taskstats,0x12,Task stats, R
 format,0x9,set format=1 to erase all stored values, W
 debug,0x13,Enable or disable debug commands, R W
 devid,0x14,Get chip dev id and rev id, R
@@ -27,3 +28,4 @@ uid,0x15,Get 96b chip uid. Adr0-2 sel blk, R RA I
 temp,0x16,Chip temperature in C, R
 otp,0x17,Access OTP memory, WA RA (DEBUG)
 signature,0x18,Chip signature in OTP. setadr to write data. set=1 to lock, R WA RA I
+tasklist,0x19,Task list, R

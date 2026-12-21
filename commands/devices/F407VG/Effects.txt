@@ -25,3 +25,4 @@ inertia_f,0xB,Inertia biquad freq, R W
 inertia_q,0xC,Inertia biquad q, R W
 filterProfile_id,0xD,Conditional effects filter profile: 0 default; 1 custom, R W
 frictionPctSpeedToRampup,0xE,% of max speed for gradual increase, R W
+reconFilterMode,0x12,Recon. filter: 0=None, 1=Linear, 2=CubicNatural, 3=CubicHermite, R W

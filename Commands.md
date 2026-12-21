@@ -137,6 +137,7 @@ Be careful when changing motor parameters. Incorrect settings can damage the har
 |errors|0xA|Read error states| R|
 |errorsclr|0xB|Reset errors| R|
 |heapfree|0x11|Memory info| R|
+|taskstats|0x12|Task stats| R|
 |format|0x9|set format=1 to erase all stored values| W|
 |debug|0x13|Enable or disable debug commands| R W|
 |devid|0x14|Get chip dev id and rev id| R|
@@ -146,6 +147,7 @@ Be careful when changing motor parameters. Incorrect settings can damage the har
 |temp|0x16|Chip temperature in C| R|
 |otp|0x17|Access OTP memory| WA RA (DEBUG)|
 |signature|0x18|Chip signature in OTP. setadr to write data. set=1 to lock| R WA RA I|
+|tasklist|0x19|Task list| R|
 
 ---
 
@@ -208,6 +210,7 @@ Be careful when changing motor parameters. Incorrect settings can damage the har
 |inertia_q|0xC|Inertia biquad q| R W|
 |filterProfile_id|0xD|Conditional effects filter profile: 0 default; 1 custom| R W|
 |frictionPctSpeedToRampup|0xE|% of max speed for gradual increase| R W|
+|reconFilterMode|0x12|Recon. filter: 0=None| 1=Linear| 2=CubicNatural| 3=CubicHermite| R W|
 
 ---
 
@@ -230,27 +233,39 @@ Be careful when changing motor parameters. Incorrect settings can damage the har
 |esgain|0x2|Endstop stiffness| R W|
 |zeroenc|0x3|Zero axis| R|
 |invert|0x4|Invert axis| R W|
-|idlespring|0x5|Idle spring strength| R W|
+|idlespring|0x5|Idle spring intensity| R W|
 |axisdamper|0x6|Independent damper effect| R W|
-|axisfriction|0x16|Independent friction effect| R W|
-|axisinertia|0x17|Independent inertia effect| R W|
+|axisfriction|0x14|Independent friction effect| R W|
+|axisinertia|0x15|Independent inertia effect| R W|
 |enctype|0x7|Encoder type get/set/list| R W I|
 |drvtype|0x8|Motor driver type get/set/list| R W I|
 |pos|0x9|Encoder position| R|
-|maxspeed|0xA|Speed limit in deg/s| R W|
-|maxtorquerate|0xB|Torque rate limit in counts/ms| R W|
-|fxratio|0xC|Effect ratio. Reduces game effects excluding endstop. 255=100%| R W|
-|curtorque|0xD|Axis torque| R|
-|curpos|0xE|Axis position| R|
-|curspd|0xF|Axis speed| R|
-|curaccel|0x10|Axis accel| R|
-|reduction|0x11|Encoder to axis gear reduction (val / adr) 1-256| R WA|
-|filterProfile_id|0x14|Biquad filter profile for speed and accel| R W|
-|filterSpeed|0x12|Biquad filter freq and q*100 for speed| R|
-|filterAccel|0x13|Biquad filter freq and q*100 for accel| R|
-|cpr|0x15|Reported encoder CPR| R|
-|expo|0x18|Exponential curve correction (x^(val/exposcale)+1)| R W|
-|exposcale|0x19|Scaler constant for expo| R|
+|maxspeed|0x16|Speed limit in deg/s| R W|
+|slewrate|0x17|Torque rate limit in counts/ms| R W|
+|fxratio|0xE|Effect ratio. Reduces game effects excluding endstop. 255=100%| R W|
+|curtorque|0xA|Axis torque| R|
+|curpos|0xB|Axis position| R|
+|curspd|0xC|Axis speed| R|
+|curaccel|0xD|Axis accel| R|
+|reduction|0xF|Encoder to axis gear reduction (val / adr) 1-256| R WA|
+|filterProfile_id|0x12|Biquad filter profile for speed and accel| R W|
+|filterSpeed|0x10|Biquad filter freq and q*100 for speed| R|
+|filterAccel|0x11|Biquad filter freq and q*100 for accel| R|
+|cpr|0x13|Reported encoder CPR| R|
+|expo|0x1A|Exponential curve correction (x^(val/exposcale)+1)| R W|
+|exposcale|0x1B|Scaler constant for expo| R|
+|equalizer|0x1C|Equalizer enable| R W|
+|eqb1|0x1D|Equalizer band 1 gain (-120/120)| R W|
+|eqb2|0x1E|Eq bd 2| R W|
+|eqb3|0x1F|Eq bd 3| R W|
+|eqb4|0x20|Eq bd 4| R W|
+|eqb5|0x21|Eq bd 5| R W|
+|eqb6|0x22|Eq bd 6| R W|
+|handsoff|0x23|Hands-off enable| R W|
+|handsoff_speed|0x24|Hoff speed thrld (deg/s)| R W|
+|handsoff_accel|0x25|Hoff accel std dev thrld (float| val/1000)| R W|
+|maxSlewRateDrv|0x19|Max driver torque in counts/ms| R|
+|calibrate_maxSlewRateDrv|0x18|Start driver slewRate calib| R|
 
 ---
 
@@ -488,6 +503,7 @@ Be careful when changing motor parameters. Incorrect settings can damage the har
 - MagnTek SPI
 - BISS-C
 - SSI
+- TW39
 ---
 
 ### Local ABN
@@ -527,6 +543,9 @@ Be careful when changing motor parameters. Incorrect settings can damage the har
 |pos|0x1|Position| R W|
 |errors|0x2|Parity error count| R|
 |mode|0x3|Encoder mode (MT6825=0;MT6835=1)| R W I|
+|speed|0x4|SPI speed preset| R W I|
+|reg|0x5|Read/Write register| WA RA (DEBUG)|
+|save|0x6|Save to memory| R (DEBUG)|
 
 ---
 
@@ -569,6 +588,40 @@ Be careful when changing motor parameters. Incorrect settings can damage the har
 |speed|0x2|SPI speed preset 0-2| R W I|
 |errors|0x3|Error count| R|
 |mode|0x4|SPI mode| R W I|
+
+---
+
+### TW39
+
+|Prefix|Class ID| Class description|
+|------|--------|------------------|
+|tw39enc.0|0x65|TW39: IC-Haus TW39 SPI Encoder|
+
+|Command name|CMD ID| Description| Flags|
+|------------|------|------------|------|
+|id|0x80000001|ID of class| R|
+|name|0x80000002|name of class| R (STR)|
+|help|0x80000003|Prints help for commands| R I (STR)|
+|cmduid|0x80000005|Command handler index| R|
+|instance|0x80000004|Command handler instance number| R|
+|cmdinfo|0x80000007|Flags of a command id (adr). -1 if cmd id invalid| RA|
+|cs|0x0|CS pin| R W|
+|speed|0x1|SPI speed preset| R W I|
+|pos|0x2|Position| R W|
+|errors|0x3|Error count| R|
+|chip|0x4|Chip id:revision. 0 if not found| R|
+|serial|0x5|Chip serial number| R|
+|status|0x6|Latched status:fatal status. Set to clear| R W|
+|temp|0x7|Chip temperature| R|
+|outmode|0x8|Incremental output mode| R W I|
+|ssi|0x9|Serial protocol (BiSS=0;SSI=1)| R W|
+|abzres|0xA|ABZ edges per rotation (4x cycles)| R W|
+|abzcfg|0xB|ABZ config (b0-1:zwidth|b2:dir|b3:apol|b4:bpol|b5:zpol)| R W|
+|uvwpairs|0xC|UVW pole pairs (0=32)| R W|
+|calib|0xD|Auto calibration (1=start;0=finish and store)| R W|
+|save|0xE|Save config to encoder memory| R|
+|reg|0xF|Read/Write register| WA RA (DEBUG)|
+|cmd|0x10|Write command register| W (DEBUG)|
 
 ---
 ### Drivers
@@ -970,4 +1023,4 @@ Use `sys.main=<id>` to change mainclass
 
 ---
 Automatically generated list by [makecommands.py](commands/makecommands.py)
-State: v1.16.5
+State: v1.18.1

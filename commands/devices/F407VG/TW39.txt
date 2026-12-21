@@ -1,0 +1,28 @@
+
+Prefix,Class ID, Class description
+tw39enc.0,0x65,TW39: IC-Haus TW39 SPI Encoder
+
+Command name,CMD ID, Description, Flags
+id,0x80000001,ID of class, R
+name,0x80000002,name of class, R (STR)
+help,0x80000003,Prints help for commands, R I (STR)
+cmduid,0x80000005,Command handler index, R
+instance,0x80000004,Command handler instance number, R
+cmdinfo,0x80000007,Flags of a command id (adr). -1 if cmd id invalid, RA
+cs,0x0,CS pin, R W
+speed,0x1,SPI speed preset, R W I
+pos,0x2,Position, R W
+errors,0x3,Error count, R
+chip,0x4,Chip id:revision. 0 if not found, R
+serial,0x5,Chip serial number, R
+status,0x6,Latched status:fatal status. Set to clear, R W
+temp,0x7,Chip temperature, R
+outmode,0x8,Incremental output mode, R W I
+ssi,0x9,Serial protocol (BiSS=0;SSI=1), R W
+abzres,0xA,ABZ edges per rotation (4x cycles), R W
+abzcfg,0xB,ABZ config (b0-1:zwidth,b2:dir,b3:apol,b4:bpol,b5:zpol), R W
+uvwpairs,0xC,UVW pole pairs (0=32), R W
+calib,0xD,Auto calibration (1=start;0=finish and store), R W
+save,0xE,Save config to encoder memory, R
+reg,0xF,Read/Write register, WA RA (DEBUG)
+cmd,0x10,Write command register, W (DEBUG)

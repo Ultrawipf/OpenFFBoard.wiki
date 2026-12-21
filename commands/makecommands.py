@@ -15,21 +15,52 @@ class CommandHelpReader:
     def __init__(self,port):
         self.port = port
         self.open()
-        self.dev.timeout = 2
         self.devicename = self.sendCommand("sys.hwtype?")
         self.already_read = set()
 
     def __del__(self):
-        self.dev.close()
+        if hasattr(self,"dev"):
+            self.close()
 
     def removeEntry(self,entry):
-        self.already_read.remove(entry)
-    def close(self):
-        self.dev.close()
+        self.already_read.discard(entry)
 
     def open(self):
-        self.dev = serial.Serial(self.port,500000)
+        self.dev = serial.Serial(self.port,500000,timeout=2)
         self.dev.setDTR(True)
+        self.dev.reset_input_buffer()
+
+    def close(self):
+        try:
+            self.dev.close()
+        except serial.SerialException:
+            pass # Device may already be gone
+
+    def sendCommandAndReboot(self,cmd):
+        """Sends a command that resets the device. No reply is awaited as the port disappears."""
+        print(">",cmd)
+        try:
+            self.dev.write(bytes(cmd+';','utf-8'))
+            self.dev.flush()
+        except serial.SerialException:
+            pass # Device reset before write completed
+        self.close()
+
+    def reconnect(self,timeout=20):
+        """Waits until the device is enumerated again and answers commands"""
+        time.sleep(1) # Let the device actually drop off USB before reopening
+        deadline = time.time() + timeout
+        while True:
+            try:
+                self.open()
+                if self.sendCommand("sys.hwtype?") is not None:
+                    return
+            except (serial.SerialException, OSError):
+                pass
+            self.close()
+            if time.time() > deadline:
+                raise serial.SerialException(f"Device did not reconnect on {self.port}")
+            time.sleep(0.5)
 
     def sendCommand(self,cmd):
         self.dev.write(bytes(cmd+';','utf-8'))
@@ -199,12 +230,9 @@ def readMainclasses(reader : CommandHelpReader):
     for t in types:
         if t[0] == "1": # ffbwheel already read 
             continue
-        reader.sendCommand(f"sys.main={t[0]}\n")
-        # Disconnect and reconnect
-        #time.sleep(1)#wait for write
-        reader.close()
-        time.sleep(4)#wait for reconnect
-        reader.open()
+        # Device reboots after changing mainclass. Don't wait for a reply, then reconnect
+        reader.sendCommandAndReboot(f"sys.main={t[0]}")
+        reader.reconnect()
         reader.removeEntry("main")
         commands_markdown += reader.getAllActiveHelp()
 
